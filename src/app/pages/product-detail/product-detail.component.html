@@ -1,0 +1,122 @@
+<div class="pd-page" *ngIf="productState$ | async as state">
+    <header class="pd-topbar">
+        <div class="pd-topbar-inner">
+            <div class="pd-brand-wrap">
+                <a routerLink="/" class="pd-brand">Shopflow</a>
+                <nav class="pd-links">
+                    <a routerLink="/">Categories</a>
+                    <a routerLink="/">Deals</a>
+                    <a routerLink="/">New Arrivals</a>
+                </nav>
+            </div>
+            <div class="pd-actions">
+                <button mat-icon-button><mat-icon fontSet="material-symbols-outlined">search</mat-icon></button>
+                <button mat-icon-button routerLink="/cart"><mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon></button>
+                <button mat-icon-button [matMenuTriggerFor]="profileMenu"><mat-icon fontSet="material-symbols-outlined">person</mat-icon></button>
+                <mat-menu #profileMenu="matMenu">
+                    <ng-container *ngIf="authService.currentUser$ | async as user; else loginTpl">
+                        <div class="pd-user">{{ user.name }}</div>
+                        <button mat-menu-item routerLink="/orders">My Orders</button>
+                        <button mat-menu-item *ngIf="authService.isSeller()" routerLink="/seller/products">Seller Portal</button>
+                        <button mat-menu-item *ngIf="authService.isAdmin()" routerLink="/admin/dashboard">Admin Dashboard</button>
+                        <button mat-menu-item (click)="logout()">Logout</button>
+                    </ng-container>
+                    <ng-template #loginTpl><button mat-menu-item routerLink="/login">Login</button></ng-template>
+                </mat-menu>
+            </div>
+        </div>
+    </header>
+
+    <div *ngIf="state.loading" class="pd-state"><mat-spinner diameter="42"></mat-spinner></div>
+    <div *ngIf="state.error" class="pd-state">{{ state.error }}</div>
+
+    <main *ngIf="state.product" class="pd-main">
+        <nav class="pd-breadcrumb">
+            <a routerLink="/">Home</a><span>›</span><a routerLink="/">{{ getPrimaryCategory(state.product) }}</a><span>›</span>
+            <strong>{{ state.product.name }}</strong>
+        </nav>
+
+        <section class="pd-hero">
+            <div>
+                <div class="pd-main-image">
+                    <img [src]="getProductImage(state.product)" [alt]="state.product.name" />
+                </div>
+                <div class="pd-thumbs">
+                    <button *ngFor="let img of state.product.images; let i = index; trackBy: trackByImageIndex" (click)="selectImage(i)" [class.active]="selectedImageIndex() === i">
+                        <img [src]="img.url" [alt]="state.product.name" />
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <div class="pd-title-row">
+                    <h1>{{ state.product.name }}</h1>
+                    <button mat-icon-button (click)="addToWishlist()"><mat-icon fontSet="material-symbols-outlined">favorite_border</mat-icon></button>
+                </div>
+                <div class="pd-rating">
+                    <mat-icon *ngFor="let _ of [0,1,2,3,4]; let i = index" fontSet="material-symbols-outlined">{{ getStarIcon(state.product.averageRating, i) }}</mat-icon>
+                    <span>{{ state.product.averageRating | number:'1.1-1' }} ({{ state.reviews.length }} reviews)</span>
+                </div>
+                <div class="pd-price">
+                    <strong>{{ getDisplayPrice(state.product) | currency:'USD' }}</strong>
+                    <span *ngIf="state.product.promoPrice">{{ getOriginalPrice(state.product) | currency:'USD' }}</span>
+                    <em *ngIf="state.product.promoPrice">Save {{ getSavingsPercentage(state.product) }}%</em>
+                </div>
+                <p class="pd-desc">{{ state.product.description || 'Premium quality product built for daily comfort and performance.' }}</p>
+
+                <div class="pd-color-wrap">
+                    <h4>Color: {{ selectedColor() }}</h4>
+                    <div class="pd-colors">
+                        <button *ngFor="let color of colorOptions" [style.background]="color.value" [class.active]="selectedColor() === color.name" (click)="selectColor(color.name)"></button>
+                    </div>
+                </div>
+
+                <div class="pd-buy">
+                    <div class="pd-qty">
+                        <button (click)="decreaseQuantity()">-</button>
+                        <span>{{ quantity() }}</span>
+                        <button (click)="increaseQuantity()">+</button>
+                    </div>
+                    <button class="pd-cart-btn" (click)="addToCart(state.product)">
+                        <mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-details">
+            <article class="pd-overview">
+                <h3>Overview</h3>
+                <p>{{ state.product.description || 'Detailed product overview and quality notes.' }}</p>
+            </article>
+            <aside class="pd-specs">
+                <h3>Technical Specs</h3>
+                <div *ngFor="let spec of getSpecs(state.product)"><span>{{ spec.key }}</span><strong>{{ spec.value }}</strong></div>
+            </aside>
+        </section>
+
+        <section class="pd-reviews">
+            <h2>Customer Reviews</h2>
+            <div class="pd-reviews-grid">
+                <div class="pd-summary">
+                    <strong>{{ state.product.averageRating | number:'1.1-1' }}</strong>
+                    <small>Based on {{ state.reviews.length }} reviews</small>
+                </div>
+                <div>
+                    <article class="pd-review" *ngFor="let review of state.reviews">
+                        <div class="pd-review-head">
+                            <div>{{ getInitials(review.userName) }}</div>
+                            <div>
+                                <h4>{{ review.title }}</h4>
+                                <small>{{ review.userName }} • {{ review.createdAt | date:'mediumDate' }}</small>
+                            </div>
+                        </div>
+                        <p>{{ review.comment }}</p>
+                    </article>
+                    <div class="pd-review-empty" *ngIf="state.reviews.length === 0">No reviews yet.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>

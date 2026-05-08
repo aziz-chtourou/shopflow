@@ -1,0 +1,271 @@
+<div class="min-h-screen bg-background font-['Inter']">
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant px-4 md:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a routerLink="/" class="text-xl font-bold text-primary tracking-tight">Shopflow</a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-on-surface-variant">
+                <a routerLink="/" class="hover:text-secondary transition-colors">Home</a>
+                <a routerLink="/" class="hover:text-secondary transition-colors">Shop</a>
+                <a routerLink="/" class="hover:text-secondary transition-colors">Categories</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button mat-icon-button class="text-on-surface-variant">
+                <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+            </button>
+            <button mat-icon-button class="text-on-surface-variant relative" routerLink="/cart">
+                <mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon>
+                <span class="absolute top-1 right-1 flex h-2 w-2" *ngIf="(cartService.cart$ | async)?.items?.length">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                </span>
+            </button>
+            <button mat-icon-button class="text-on-surface-variant" [matMenuTriggerFor]="profileMenu">
+                <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+            </button>
+            <mat-menu #profileMenu="matMenu">
+                <ng-container *ngIf="authService.currentUser$ | async as user; else loginTpl">
+                    <div class="px-4 py-2 border-b text-sm font-medium">{{ user.name }}</div>
+                    <button mat-menu-item routerLink="/orders">
+                        <mat-icon fontSet="material-symbols-outlined">shopping_bag</mat-icon>
+                        <span>My Orders</span>
+                    </button>
+                    <button mat-menu-item *ngIf="authService.isSeller()" routerLink="/seller/products">
+                        <mat-icon fontSet="material-symbols-outlined">storefront</mat-icon>
+                        <span>Seller Portal</span>
+                    </button>
+                    <button mat-menu-item *ngIf="authService.isAdmin()" routerLink="/admin/dashboard">
+                        <mat-icon fontSet="material-symbols-outlined">admin_panel_settings</mat-icon>
+                        <span>Admin Dashboard</span>
+                    </button>
+                    <button mat-menu-item (click)="logout()">
+                        <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+                        <span>Logout</span>
+                    </button>
+                </ng-container>
+                <ng-template #loginTpl>
+                    <button mat-menu-item routerLink="/login">
+                        <mat-icon fontSet="material-symbols-outlined">login</mat-icon>
+                        <span>Login</span>
+                    </button>
+                </ng-template>
+            </mat-menu>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">
+                {{ selectedOrder ? 'Order Details' : 'My Orders' }}
+            </h1>
+            <p class="text-slate-600 mt-2">
+                {{ selectedOrder ? 'Order #' + selectedOrder.orderNumber : 'Track and manage your purchases' }}
+            </p>
+        </div>
+
+        <!-- Messages -->
+        <div *ngIf="error" class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+            {{ error }}
+        </div>
+
+        <!-- Specific Order View -->
+        <ng-container *ngIf="selectedOrder && !loading">
+            <mat-card class="shadow-lg mb-6">
+                <mat-card-header class="bg-gradient-to-r from-primary to-primary-dark text-white !pb-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <mat-card-title class="text-white">Order #{{ selectedOrder.orderNumber }}</mat-card-title>
+                            <mat-card-subtitle class="text-white/80">{{ selectedOrder.createdAt | date: 'medium'
+                                }}</mat-card-subtitle>
+                        </div>
+                        <span
+                            [class]="'px-3 py-1 rounded-full text-sm font-medium ' + getStatusColor(selectedOrder.status)">
+                            <mat-icon class="text-base align-middle">{{ getStatusIcon(selectedOrder.status)
+                                }}</mat-icon>
+                            {{ selectedOrder.status }}
+                        </span>
+                    </div>
+                </mat-card-header>
+
+                <mat-card-content class="!p-6">
+                    <!-- Order Items -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-on-surface mb-4">Order Items</h3>
+                        <div class="space-y-4">
+                            <div *ngFor="let item of selectedOrder.items"
+                                class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center border-b pb-4">
+                                <div class="md:col-span-1">
+                                    <img [src]="getProductImage(item.product)" [alt]="item.product?.name"
+                                        class="w-full h-24 object-cover rounded">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <h4 class="font-semibold text-on-surface">{{ item.product?.name }}</h4>
+                                    <p class="text-sm text-on-surface-variant">SKU: {{ item.product?.id }}</p>
+                                </div>
+                                <div class="md:col-span-1 text-center">
+                                    <p class="text-sm text-on-surface-variant">Quantity</p>
+                                    <p class="text-lg font-semibold">{{ item.quantity }}</p>
+                                </div>
+                                <div class="md:col-span-1 text-right">
+                                    <p class="text-sm text-on-surface-variant">Price</p>
+                                    <p class="text-lg font-semibold">{{ item.unitPrice * item.quantity | currency }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div class="mb-8 p-4 bg-slate-50 rounded-lg">
+                        <h3 class="text-lg font-semibold text-on-surface mb-2">Delivery Address</h3>
+                        <div *ngIf="selectedOrder.deliveryAddress" class="text-slate-700">
+                            <p>{{ selectedOrder.deliveryAddress.street }}</p>
+                            <p>{{ selectedOrder.deliveryAddress.city }}, {{ selectedOrder.deliveryAddress.postalCode }}</p>
+                            <p class="text-sm text-slate-600 mt-2">{{ selectedOrder.deliveryAddress.country }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Subtotal</span>
+                                <span class="font-medium">{{ selectedOrder.subTotal | currency }}</span>
+                            </div>
+                            <div *ngIf="selectedOrder.discount > 0" class="flex justify-between text-green-600">
+                                <span>Discount</span>
+                                <span class="font-medium">-{{ selectedOrder.discount | currency }}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Shipping</span>
+                                <span class="font-medium">{{ selectedOrder.shippingFee | currency }}</span>
+                            </div>
+                            <div class="border-t-2 pt-2 flex justify-between">
+                                <span class="text-lg font-bold">Total</span>
+                                <span class="text-lg font-bold text-primary">{{ selectedOrder.totalTTC | currency
+                                    }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="space-y-3">
+                            <p class="font-semibold text-on-surface">Order Timeline</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <mat-icon class="text-green-600">check_circle</mat-icon>
+                                    <span>Order Placed - {{ selectedOrder.createdAt | date: 'short' }}</span>
+                                </div>
+                                <div [class.opacity-50]="!['PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status)"
+                                    class="flex items-center gap-2">
+                                    <mat-icon
+                                        [class.text-green-600]="['PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status)">
+                                        {{ ['PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status)
+                                        ? 'check_circle' : 'radio_button_unchecked' }}
+                                    </mat-icon>
+                                    <span>Payment Confirmed</span>
+                                </div>
+                                <div [class.opacity-50]="!['PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status)"
+                                    class="flex items-center gap-2">
+                                    <mat-icon
+                                        [class.text-green-600]="['PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status)">
+                                        {{ ['PROCESSING', 'SHIPPED', 'DELIVERED'].includes(selectedOrder.status) ?
+                                        'check_circle' : 'radio_button_unchecked' }}
+                                    </mat-icon>
+                                    <span>Processing</span>
+                                </div>
+                                <div [class.opacity-50]="!['SHIPPED', 'DELIVERED'].includes(selectedOrder.status)"
+                                    class="flex items-center gap-2">
+                                    <mat-icon
+                                        [class.text-green-600]="['SHIPPED', 'DELIVERED'].includes(selectedOrder.status)">
+                                        {{ ['SHIPPED', 'DELIVERED'].includes(selectedOrder.status) ? 'check_circle' :
+                                        'radio_button_unchecked' }}
+                                    </mat-icon>
+                                    <span>Shipped</span>
+                                </div>
+                                <div [class.opacity-50]="selectedOrder.status !== 'DELIVERED'"
+                                    class="flex items-center gap-2">
+                                    <mat-icon [class.text-green-600]="selectedOrder.status === 'DELIVERED'">
+                                        {{ selectedOrder.status === 'DELIVERED' ? 'check_circle' :
+                                        'radio_button_unchecked' }}
+                                    </mat-icon>
+                                    <span>Delivered</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-actions class="!p-6 border-t">
+                    <button mat-stroked-button (click)="selectedOrder = null" class="mr-2">
+                        Back to Orders
+                    </button>
+                    <button mat-raised-button color="warn" *ngIf="canCancelOrder(selectedOrder)"
+                        (click)="cancelOrder(selectedOrder.id)">
+                        Cancel Order
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+        </ng-container>
+
+        <!-- Orders List -->
+        <ng-container *ngIf="!selectedOrder">
+            <div *ngIf="orders$ | async as orders">
+                <div *ngIf="orders.length === 0" class="bg-white rounded-xl shadow p-8 text-center">
+                    <mat-icon class="text-6xl text-slate-300 mx-auto mb-4">shopping_bag</mat-icon>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">No orders yet</h3>
+                    <p class="text-slate-600 mb-6">Start shopping to place your first order</p>
+                    <button mat-raised-button color="primary" routerLink="/">
+                        Continue Shopping
+                    </button>
+                </div>
+
+                <div *ngIf="orders.length > 0" class="space-y-4">
+                    <mat-card *ngFor="let order of orders" class="cursor-pointer hover:shadow-lg transition"
+                        (click)="selectedOrder = order">
+                        <mat-card-content class="!p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                                <!-- Order Number -->
+                                <div class="md:col-span-1">
+                                    <p class="text-sm text-on-surface-variant">Order</p>
+                                    <p class="text-lg font-bold">#{{ order.orderNumber }}</p>
+                                </div>
+
+                                <!-- Date -->
+                                <div class="md:col-span-1">
+                                    <p class="text-sm text-on-surface-variant">Date</p>
+                                    <p class="font-medium">{{ order.createdAt | date: 'short' }}</p>
+                                </div>
+
+                                <!-- Total -->
+                                <div class="md:col-span-1">
+                                    <p class="text-sm text-on-surface-variant">Total</p>
+                                    <p class="text-lg font-bold text-primary">{{ order.totalTTC | currency }}</p>
+                                </div>
+
+                                <!-- Items Count -->
+                                <div class="md:col-span-1">
+                                    <p class="text-sm text-on-surface-variant">Items</p>
+                                    <p class="font-medium">{{ order.items.length }} item{{ order.items.length !== 1 ?
+                                        's' : '' }}</p>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="md:col-span-1 text-right">
+                                    <span
+                                        [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + getStatusColor(order.status)">
+                                        {{ order.status }}
+                                    </span>
+                                </div>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="flex justify-center items-center py-12">
+            <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        </div>
+    </div>
+</div>

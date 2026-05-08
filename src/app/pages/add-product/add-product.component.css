@@ -1,0 +1,786 @@
+/* Import Google Fonts and Material Icons */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ========== Design Tokens & CSS Variables ========== */
+:host {
+    /* Primary Colors */
+    --primary: #091426;
+    --secondary: #0058be;
+    --on-primary: #ffffff;
+
+    /* Surface Colors */
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --surface-container: #edeeef;
+    --surface-container-low: #f3f4f5;
+    --surface-container-lowest: #ffffff;
+    --surface-container-high: #e7e8eb;
+    --on-surface: #191c1d;
+    --on-surface-variant: #45474c;
+
+    /* Outline Colors */
+    --outline: #75777d;
+    --outline-variant: #c5c6cd;
+
+    /* Error Colors */
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+    --on-error: #ffffff;
+
+    /* Additional Colors */
+    --secondary-fixed: #d8e2ff;
+    --on-error-container: #410002;
+}
+
+/* ========== Global Typography ========== */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Typography scales */
+.font-h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.font-h5 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.font-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+.font-body-md {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+}
+
+.font-body-sm {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+}
+
+.font-caption {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.text-h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+.text-h5 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+.text-label {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.text-body-md {
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+
+.text-body-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.text-caption {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+/* ========== Color Utilities ========== */
+.bg-background {
+    background-color: var(--background);
+}
+
+.bg-surface {
+    background-color: var(--surface);
+}
+
+.bg-surface-container {
+    background-color: var(--surface-container);
+}
+
+.bg-surface-container-low {
+    background-color: var(--surface-container-low);
+}
+
+.bg-surface-container-lowest {
+    background-color: var(--surface-container-lowest);
+}
+
+.bg-surface-container-high {
+    background-color: var(--surface-container-high);
+}
+
+.bg-secondary {
+    background-color: var(--secondary);
+}
+
+.bg-error {
+    background-color: var(--error);
+}
+
+.bg-error-container {
+    background-color: var(--error-container);
+}
+
+.bg-error-container\/20 {
+    background-color: rgba(255, 218, 214, 0.2);
+}
+
+.bg-secondary-fixed {
+    background-color: var(--secondary-fixed);
+}
+
+.bg-primary {
+    background-color: var(--primary);
+}
+
+/* ========== Text Color Utilities ========== */
+.text-primary {
+    color: var(--primary);
+}
+
+.text-secondary {
+    color: var(--secondary);
+}
+
+.text-on-surface {
+    color: var(--on-surface);
+}
+
+.text-on-surface-variant {
+    color: var(--on-surface-variant);
+}
+
+.text-on-primary {
+    color: var(--on-primary);
+}
+
+.text-error {
+    color: var(--error);
+}
+
+.text-error\/70 {
+    color: rgba(186, 26, 26, 0.7);
+}
+
+.text-on-error {
+    color: var(--on-error);
+}
+
+.text-on-error-container {
+    color: var(--on-error-container);
+}
+
+/* ========== Border Color Utilities ========== */
+.border-outline {
+    border-color: var(--outline);
+}
+
+.border-outline-variant {
+    border-color: var(--outline-variant);
+}
+
+.border-secondary {
+    border-color: var(--secondary);
+}
+
+.border-surface-variant {
+    border-color: var(--outline-variant);
+}
+
+/* ========== Border & Box Styling ========== */
+.border {
+    border: 1px solid var(--outline-variant);
+}
+
+.border-b {
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.border-t {
+    border-top: 1px solid var(--outline-variant);
+}
+
+/* ========== Spacing Utilities ========== */
+.px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.py-8 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.py-2\.5 {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+}
+
+.py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.py-1\.5 {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+}
+
+.p-8 {
+    padding: 2rem;
+}
+
+.p-4 {
+    padding: 1rem;
+}
+
+.p-1\.5 {
+    padding: 0.375rem;
+}
+
+.mb-8 {
+    margin-bottom: 2rem;
+}
+
+.mb-1 {
+    margin-bottom: 0.25rem;
+}
+
+.mb-1\.5 {
+    margin-bottom: 0.375rem;
+}
+
+.pb-4 {
+    padding-bottom: 1rem;
+}
+
+.pb-2 {
+    padding-bottom: 0.5rem;
+}
+
+.pb-6 {
+    padding-bottom: 1.5rem;
+}
+
+.pt-2 {
+    padding-top: 0.5rem;
+}
+
+.pt-6 {
+    padding-top: 1.5rem;
+}
+
+.mt-1 {
+    margin-top: 0.25rem;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+.mt-6 {
+    margin-top: 1.5rem;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-1\.5 {
+    gap: 0.375rem;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.gap-8 {
+    gap: 2rem;
+}
+
+.space-y-8>*+* {
+    margin-top: 2rem;
+}
+
+.space-y-5>*+* {
+    margin-top: 1.25rem;
+}
+
+.space-y-4>*+* {
+    margin-top: 1rem;
+}
+
+/* ========== Layout Utilities ========== */
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-start {
+    align-items: flex-start;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.gap {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.block {
+    display: block;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.max-w-5xl {
+    max-width: 64rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.h-4 {
+    height: 1rem;
+}
+
+.h-14 {
+    height: 3.5rem;
+}
+
+.w-4 {
+    width: 1rem;
+}
+
+.w-14 {
+    width: 3.5rem;
+}
+
+.h-full {
+    height: 100%;
+}
+
+.w-16 {
+    width: 4rem;
+}
+
+.h-16 {
+    height: 4rem;
+}
+
+.flex-1 {
+    flex: 1 1 0%;
+}
+
+/* ========== Grid Utilities ========== */
+.grid {
+    display: grid;
+}
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .md\:px-6 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+/* ========== Rounded Corners ========== */
+.rounded-lg {
+    border-radius: 0.5rem;
+}
+
+.rounded-xl {
+    border-radius: 0.75rem;
+}
+
+.rounded-full {
+    border-radius: 9999px;
+}
+
+/* ========== Shadow & Effects ========== */
+.shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.hover\:shadow-sm:hover {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.hover\:shadow-md:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== Transitions & Animations ========== */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-colors {
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.duration-200 {
+    transition-duration: 200ms;
+}
+
+.hover\:bg-surface-container:hover {
+    background-color: var(--surface-container);
+}
+
+.hover\:border-secondary:hover {
+    border-color: var(--secondary);
+}
+
+.hover\:bg-secondary-fixed:hover {
+    background-color: var(--secondary-fixed);
+}
+
+.hover\:bg-error-container\/20:hover {
+    background-color: rgba(255, 218, 214, 0.2);
+}
+
+.hover\:text-error:hover {
+    color: var(--error);
+}
+
+.hover\:bg-secondary\/90:hover {
+    background-color: rgba(0, 88, 190, 0.9);
+}
+
+.active\:translate-y-px:active {
+    transform: translateY(1px);
+}
+
+/* ========== Responsive & Media Queries ========== */
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
+    max-height: 15rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-container);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--outline-variant);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--outline);
+}
+
+/* ========== Form Elements ========== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+textarea,
+select {
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--on-surface);
+    transition: all 150ms ease;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+input[type="number"]::placeholder,
+input[type="url"]::placeholder,
+textarea::placeholder {
+    color: rgba(69, 71, 76, 0.5);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(0, 88, 190, 0.1);
+}
+
+textarea {
+    resize: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.5;
+}
+
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:hover::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+/* Checkbox & Radio custom styling */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--secondary);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+/* ========== Button Styling ========== */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    transition: all 150ms ease;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+/* ========== Image Styling ========== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.object-cover {
+    object-fit: cover;
+}
+
+/* ========== Material Icons ========== */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24px;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 0.8s linear infinite;
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+/* ========== Cursor Utilities ========== */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-not-allowed {
+    cursor: not-allowed;
+}
+
+/* ========== Display Utilities ========== */
+.inline-flex {
+    display: inline-flex;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.relative {
+    position: relative;
+}
+
+.top-full {
+    top: 100%;
+}
+
+.left-0 {
+    left: 0;
+}
+
+.right-0 {
+    right: 0;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+/* ========== Focus Ring Utilities ========== */
+.focus-ring:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(0, 88, 190, 0.1);
+}
+
+/* ========== Placeholder Opacity ========== */
+.placeholder\:text-on-surface-variant\/50::placeholder {
+    color: rgba(69, 71, 76, 0.5);
+}
+
+/* ========== Ring Utilities ========== */
+.focus\:ring-2:focus {
+    box-shadow: 0 0 0 2px rgba(0, 88, 190, 0.2);
+}
+
+.focus\:ring-secondary\/20:focus {
+    box-shadow: 0 0 0 2px rgba(0, 88, 190, 0.2);
+}
+
+/* ========== Opacity Utilities ========== */
+.opacity-50 {
+    opacity: 0.5;
+}
+
+.opacity-30 {
+    opacity: 0.3;
+}
+
+/* ========== Responsive Adjustments ========== */
+@media (max-width: 768px) {
+    .max-w-5xl {
+        width: calc(100% - 1.5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .p-8 {
+        padding: 1.5rem;
+    }
+
+    .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .grid-cols-1 {
+        grid-template-columns: 1fr;
+    }
+
+    .space-y-8>*+* {
+        margin-top: 1.5rem;
+    }
+}

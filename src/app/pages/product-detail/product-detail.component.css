@@ -1,0 +1,299 @@
+:host {
+    display: block;
+}
+
+.pd-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f8f9fa 0%, #f3f4f5 100%);
+    color: #191c1d;
+}
+
+.pd-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid #e1e3e4;
+}
+
+.pd-topbar-inner,
+.pd-main {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.pd-topbar-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pd-brand-wrap,
+.pd-actions,
+.pd-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pd-brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #091426;
+}
+
+.pd-links a {
+    color: #45474c;
+    font-weight: 600;
+}
+
+.pd-main {
+    padding: 24px 0 56px;
+}
+
+.pd-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: #45474c;
+}
+
+.pd-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    margin-bottom: 36px;
+}
+
+.pd-main-image,
+.pd-thumbs button,
+.pd-overview,
+.pd-specs,
+.pd-summary,
+.pd-review,
+.pd-review-empty {
+    border: 1px solid #e1e3e4;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.pd-main-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.pd-main-image img,
+.pd-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pd-thumbs {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.pd-thumbs button {
+    overflow: hidden;
+    padding: 0;
+    aspect-ratio: 1;
+}
+
+.pd-thumbs button.active {
+    border-color: #0058be;
+}
+
+.pd-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.pd-title-row h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.pd-rating {
+    margin: 10px 0 18px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: #0058be;
+}
+
+.pd-rating span {
+    color: #45474c;
+}
+
+.pd-price {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    border-bottom: 1px solid #e1e3e4;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+
+.pd-price strong {
+    font-size: 2rem;
+}
+
+.pd-price span {
+    text-decoration: line-through;
+    color: #75777d;
+}
+
+.pd-price em {
+    font-style: normal;
+    color: #ba1a1a;
+    font-weight: 600;
+}
+
+.pd-desc {
+    color: #45474c;
+    line-height: 1.6;
+}
+
+.pd-color-wrap h4 {
+    margin: 18px 0 10px;
+}
+
+.pd-colors {
+    display: flex;
+    gap: 10px;
+}
+
+.pd-colors button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #c5c6cd;
+}
+
+.pd-colors button.active {
+    border-color: #0058be;
+}
+
+.pd-buy {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+}
+
+.pd-qty {
+    border: 1px solid #c5c6cd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.pd-qty button {
+    border: 0;
+    background: transparent;
+    width: 34px;
+    height: 40px;
+}
+
+.pd-qty span {
+    min-width: 28px;
+    text-align: center;
+}
+
+.pd-cart-btn {
+    border: 0;
+    background: #091426;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pd-details {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    margin: 34px 0;
+}
+
+.pd-overview,
+.pd-specs,
+.pd-summary,
+.pd-review,
+.pd-review-empty {
+    padding: 18px;
+}
+
+.pd-specs div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e1e3e4;
+}
+
+.pd-reviews h2 {
+    margin-bottom: 14px;
+}
+
+.pd-reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+}
+
+.pd-summary strong {
+    display: block;
+    font-size: 2rem;
+}
+
+.pd-review {
+    margin-bottom: 12px;
+}
+
+.pd-review-head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.pd-review-head > div:first-child {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0058be;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.pd-review h4 {
+    margin: 0;
+}
+
+.pd-review small {
+    color: #75777d;
+}
+
+.pd-state {
+    min-height: 35vh;
+    display: grid;
+    place-items: center;
+}
+
+@media (max-width: 900px) {
+    .pd-hero,
+    .pd-details,
+    .pd-reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}

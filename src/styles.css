@@ -1,1 +1,255 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+    height: 100%;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #f8f9fa 0%, #f3f4f5 100%);
+    color: #191c1d;
+    overflow-y: scroll;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --sf-bg: #f8f9fa;
+    --sf-bg-soft: #f3f4f5;
+    --sf-surface: #ffffff;
+    --sf-text: #191c1d;
+    --sf-muted: #45474c;
+    --sf-outline: #e1e3e4;
+    --sf-primary: #0058be;
+    --sf-primary-dark: #091426;
+}
+
+.min-h-screen {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--sf-bg) 0%, var(--sf-bg-soft) 100%);
+    color: var(--sf-text);
+}
+
+.max-w-6xl,
+.max-w-7xl {
+    width: min(1280px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.bg-white,
+.bg-surface,
+mat-card {
+    background: var(--sf-surface) !important;
+    border: 1px solid var(--sf-outline);
+    border-radius: 18px !important;
+    box-shadow: 0 2px 4px rgba(9, 20, 38, 0.04);
+}
+
+.text-slate-900,
+.text-on-surface,
+.text-primary {
+    color: var(--sf-text) !important;
+}
+
+.text-slate-600,
+.text-slate-700,
+.text-on-surface-variant {
+    color: var(--sf-muted) !important;
+}
+
+.bg-primary,
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+    background: var(--sf-primary) !important;
+}
+
+.border-slate-200,
+.border-slate-300,
+.border-outline-variant {
+    border-color: var(--sf-outline) !important;
+}
+
+.shadow,
+.shadow-md,
+.shadow-lg {
+    box-shadow: 0 2px 4px rgba(9, 20, 38, 0.04) !important;
+}
+
+/* Core utility helpers (moved from component CSS for global availability) */
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.admin-dialog-backdrop {
+    background: rgba(15, 23, 42, 0.38) !important;
+    backdrop-filter: blur(10px);
+}
+
+.admin-dialog-panel .mat-mdc-dialog-surface {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+}
+
+.admin-dialog-panel .mat-mdc-dialog-container {
+    padding: 0;
+}
+
+.admin-dialog-panel .mat-mdc-dialog-title,
+.admin-dialog-panel .mat-mdc-dialog-content,
+.admin-dialog-panel .mat-mdc-dialog-actions {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.admin-dialog-panel .mat-mdc-dialog-title {
+    padding-top: 20px;
+    margin-bottom: 0;
+}
+
+.admin-dialog-panel .mat-mdc-dialog-actions {
+    padding-bottom: 20px;
+}
+
+.admin-dialog-panel mat-dialog-content {
+    max-height: min(70vh, 640px);
+    overflow: auto;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-start {
+    align-items: flex-start;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.max-w-5xl {
+    max-width: 64rem;
+}
+
+.rounded-lg {
+    border-radius: 0.5rem;
+}
+
+.rounded-xl {
+    border-radius: 0.75rem;
+}
+
+.rounded-DEFAULT {
+    border-radius: 0.5rem;
+}
+
+.p-6 {
+    padding: 1.5rem;
+}
+
+.p-4 {
+    padding: 1rem;
+}
+
+.px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.py-8 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.space-y-8>*+* {
+    margin-top: 2rem;
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.min-h-400 {
+    min-height: 400px;
+}
+
+.bg-surface {
+    background-color: var(--sf-surface);
+}
+
+.bg-surface-container-low {
+    background: linear-gradient(180deg, var(--sf-bg) 0%, var(--sf-bg-soft) 100%);
+}
+
+.border {
+    border: 1px solid var(--sf-outline);
+}
+
+.border-outline-variant {
+    border-color: var(--sf-outline) !important;
+}
+
+.text-on-surface {
+    color: var(--sf-text) !important;
+}
+
+.text-on-surface-variant {
+    color: var(--sf-muted) !important;
+}
+
+.bg-primary {
+    background: var(--sf-primary) !important;
+}
+
+.text-on-primary {
+    color: #fff !important;
+}
+
+.hover\:bg-surface-container:hover {
+    background-color: #edeeef;
+}
+
+.hover\:bg-primary\/90:hover {
+    background-color: rgba(0, 88, 190, 0.9);
+}

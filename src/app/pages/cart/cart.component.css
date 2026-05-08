@@ -1,0 +1,70 @@
+:host {
+    display: block;
+    background: #f8f9fa;
+}
+
+/* Cart Item Styling */
+.cart-item {
+    transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-item:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.cart-item img {
+    transition: transform 250ms ease;
+}
+
+.cart-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Quantity Controls */
+.quantity-btn {
+    transition: all 200ms ease;
+}
+
+.quantity-btn:hover:not(:disabled) {
+    background-color: #f1f5f9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column !important;
+    }
+
+    .cart-item-image {
+        width: 100% !important;
+        height: 200px !important;
+    }
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 0.8s linear infinite;
+}
+
+/* Material Icons */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

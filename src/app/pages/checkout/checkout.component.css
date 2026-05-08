@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+mat-card {
+    background-color: white;
+}
+
+mat-form-field {
+    display: block;
+}

@@ -1,0 +1,83 @@
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Shopflow</h1>
+        <p>{{ mode === 'login' ? 'Welcome back' : 'Create your account' }}</p>
+
+        <div *ngIf="error" class="auth-error">{{ error }}</div>
+
+        <form *ngIf="mode === 'login'" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+            <mat-form-field class="w-full">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="you@email.com">
+                <mat-error *ngIf="loginForm.get('email')?.touched">{{ loginEmailError }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-full">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" type="password" placeholder="••••••••">
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit" class="auth-submit" [disabled]="loading || loginForm.invalid">
+                <mat-spinner *ngIf="loading" diameter="18"></mat-spinner>
+                <span>{{ loading ? 'Logging in...' : 'Login' }}</span>
+            </button>
+
+            <div class="auth-switch">No account? <a routerLink="/signup">Sign up</a></div>
+        </form>
+
+        <form *ngIf="mode === 'signup'" [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form">
+            <mat-form-field class="w-full">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="you@email.com">
+                <mat-error *ngIf="registerForm.get('email')?.touched">{{ registerEmailError }}</mat-error>
+            </mat-form-field>
+
+            <div class="auth-grid">
+                <mat-form-field class="w-full">
+                    <mat-label>First Name</mat-label>
+                    <input matInput formControlName="firstName">
+                </mat-form-field>
+                <mat-form-field class="w-full">
+                    <mat-label>Last Name</mat-label>
+                    <input matInput formControlName="lastName">
+                </mat-form-field>
+            </div>
+
+            <mat-form-field class="w-full">
+                <mat-label>Account Type</mat-label>
+                <select matNativeControl formControlName="role">
+                    <option value="CUSTOMER">Buyer</option>
+                    <option value="SELLER">Seller</option>
+                </select>
+            </mat-form-field>
+
+            <mat-form-field class="w-full" *ngIf="registerForm.get('role')?.value === 'SELLER'">
+                <mat-label>Store Name</mat-label>
+                <input matInput formControlName="shopName" placeholder="Your Store">
+                <mat-error *ngIf="registerForm.get('shopName')?.touched && registerForm.get('shopName')?.hasError('required')">
+                    Store name is required for seller accounts
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-full">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" type="password" placeholder="••••••••">
+            </mat-form-field>
+
+            <mat-form-field class="w-full">
+                <mat-label>Confirm Password</mat-label>
+                <input matInput formControlName="confirmPassword" type="password" placeholder="••••••••">
+                <mat-error *ngIf="registerForm.get('confirmPassword')?.touched">
+                    {{ passwordMismatchError || (registerForm.get('confirmPassword')?.hasError('required') ? 'Please confirm your password' : '') }}
+                </mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit" class="auth-submit" [disabled]="loading || registerForm.invalid">
+                <mat-spinner *ngIf="loading" diameter="18"></mat-spinner>
+                <span>{{ loading ? 'Creating account...' : 'Sign up' }}</span>
+            </button>
+
+            <div class="auth-switch">Already have an account? <a routerLink="/login">Login</a></div>
+        </form>
+    </div>
+</div>

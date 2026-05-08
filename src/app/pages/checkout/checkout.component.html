@@ -1,0 +1,215 @@
+<div class="min-h-screen bg-background font-['Inter']">
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant px-4 md:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a routerLink="/" class="text-xl font-bold text-primary tracking-tight">Shopflow</a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-on-surface-variant">
+                <a routerLink="/" class="hover:text-secondary transition-colors">Home</a>
+                <a routerLink="/" class="hover:text-secondary transition-colors">Shop</a>
+                <a routerLink="/" class="hover:text-secondary transition-colors">Categories</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button mat-icon-button class="text-on-surface-variant">
+                <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+            </button>
+            <button mat-icon-button class="text-on-surface-variant relative" routerLink="/cart">
+                <mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon>
+                <span class="absolute top-1 right-1 flex h-2 w-2" *ngIf="(cartService.cart$ | async)?.items?.length">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                </span>
+            </button>
+            <button mat-icon-button class="text-on-surface-variant" [matMenuTriggerFor]="profileMenu">
+                <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+            </button>
+            <mat-menu #profileMenu="matMenu">
+                <ng-container *ngIf="authService.currentUser$ | async as user; else loginTpl">
+                    <div class="px-4 py-2 border-b text-sm font-medium">{{ user.name }}</div>
+                    <button mat-menu-item routerLink="/orders">
+                        <mat-icon fontSet="material-symbols-outlined">shopping_bag</mat-icon>
+                        <span>My Orders</span>
+                    </button>
+                    <button mat-menu-item *ngIf="authService.isSeller()" routerLink="/seller/products">
+                        <mat-icon fontSet="material-symbols-outlined">storefront</mat-icon>
+                        <span>Seller Portal</span>
+                    </button>
+                    <button mat-menu-item *ngIf="authService.isAdmin()" routerLink="/admin/dashboard">
+                        <mat-icon fontSet="material-symbols-outlined">admin_panel_settings</mat-icon>
+                        <span>Admin Dashboard</span>
+                    </button>
+                    <button mat-menu-item (click)="logout()">
+                        <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+                        <span>Logout</span>
+                    </button>
+                </ng-container>
+                <ng-template #loginTpl>
+                    <button mat-menu-item routerLink="/login">
+                        <mat-icon fontSet="material-symbols-outlined">login</mat-icon>
+                        <span>Login</span>
+                    </button>
+                </ng-template>
+            </mat-menu>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Checkout</h1>
+            <p class="text-slate-600 mt-2">Complete your purchase</p>
+        </div>
+
+        <!-- Messages -->
+        <div *ngIf="error" class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+            {{ error }}
+        </div>
+        <div *ngIf="success" class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700">
+            {{ success }}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Delivery Address Section -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Select Address -->
+                <mat-card class="shadow-md">
+                    <mat-card-header>
+                        <mat-card-title>Delivery Address</mat-card-title>
+                    </mat-card-header>
+
+                    <mat-card-content class="!p-6 space-y-4">
+                        <!-- Existing Addresses -->
+                        <div *ngIf="(addresses$ | async) as addresses">
+                            <div *ngIf="addresses.length > 0" class="space-y-3 mb-4">
+                                <label class="block text-sm font-medium text-on-surface mb-2">Select Address</label>
+                                <div *ngFor="let addr of addresses" (click)="selectAddress(addr.id)"
+                                    class="p-4 border-2 rounded-lg cursor-pointer transition"
+                                    [class.border-primary]="selectedAddressId === addr.id"
+                                    [class.border-slate-300]="selectedAddressId !== addr.id"
+                                    [class.bg-primary-50]="selectedAddressId === addr.id"
+                                    [class.bg-white]="selectedAddressId !== addr.id">
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <p class="text-sm text-on-surface-variant mt-1">
+                                                {{ addr.street }}, {{ addr.city }}, {{ addr.postalCode
+                                                }}
+                                            </p>
+                                        </div>
+                                        <span *ngIf="addr.primary"
+                                            class="bg-primary text-white px-2 py-1 rounded text-xs font-medium">
+                                            Primary
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add New Address -->
+                        <div class="border-t pt-4">
+                            <button mat-stroked-button (click)="toggleNewAddressMode()" class="w-full">
+                                <mat-icon class="!mr-2">add</mat-icon>
+                                {{ newAddressMode ? 'Cancel' : 'Add New Address' }}
+                            </button>
+                        </div>
+
+                        <!-- Address Form -->
+                        <form *ngIf="newAddressMode" [formGroup]="addressForm" (ngSubmit)="addNewAddress()"
+                            class="space-y-4 border-t pt-4">
+                            <mat-form-field class="w-full">
+                                <mat-label>Street Address</mat-label>
+                                <input matInput formControlName="street">
+                            </mat-form-field>
+
+                            <mat-form-field class="w-full">
+                                <mat-label>City</mat-label>
+                                <input matInput formControlName="city">
+                            </mat-form-field>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <mat-form-field class="w-full">
+                                    <mat-label>Postal Code</mat-label>
+                                    <input matInput formControlName="postalCode">
+                                </mat-form-field>
+
+                                <mat-form-field class="w-full">
+                                    <mat-label>Country</mat-label>
+                                    <input matInput formControlName="country">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="isPrimary" formControlName="isPrimary" class="rounded">
+                                <label for="isPrimary" class="text-sm text-on-surface-variant">Set as primary
+                                    address</label>
+                            </div>
+
+                            <button mat-raised-button color="primary" type="submit" class="w-full"
+                                [disabled]="loading || addressForm.invalid">
+                                <mat-spinner *ngIf="loading" diameter="20" class="!mr-2 inline"></mat-spinner>
+                                {{ loading ? 'Saving...' : 'Save Address' }}
+                            </button>
+                        </form>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <mat-card class="shadow-lg sticky top-6">
+                    <mat-card-header>
+                        <mat-card-title>Order Summary</mat-card-title>
+                    </mat-card-header>
+
+                    <mat-card-content class="space-y-4">
+                        <ng-container *ngIf="cart$ | async as cart">
+                            <div *ngIf="cart?.items && cart.items.length > 0"
+                                class="space-y-3 max-h-96 overflow-y-auto">
+                                <div *ngFor="let item of cart.items" class="text-sm border-b pb-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-600">{{ item.product.name }}</span>
+                                        <span class="font-medium">{{ getItemTotal(item) | currency }}</span>
+                                    </div>
+                                    <div class="text-xs text-slate-500 mt-1">Qty: {{ item.quantity }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Totals -->
+                            <div class="space-y-3 border-t pt-4">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">Subtotal</span>
+                                    <span class="font-medium">{{ cart?.subTotal | currency }}</span>
+                                </div>
+                                <div *ngIf="cart?.discount && cart.discount > 0"
+                                    class="flex justify-between text-green-600">
+                                    <span>Discount</span>
+                                    <span class="font-medium">-{{ cart.discount | currency }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">Shipping</span>
+                                    <span class="font-medium">{{ cart?.shippingFee | currency }}</span>
+                                </div>
+                                <div class="border-t-2 border-slate-200 pt-3 flex justify-between">
+                                    <span class="text-lg font-bold text-on-surface">Total</span>
+                                    <span class="text-lg font-bold text-primary">{{ cart?.totalTTC | currency }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Place Order Button -->
+                            <button mat-raised-button color="primary" class="w-full !h-12 !text-base"
+                                (click)="placeOrder()"
+                                [disabled]="orderPlacing || !selectedAddressId || !cart?.items || cart.items.length === 0">
+                                <mat-spinner *ngIf="orderPlacing" diameter="20" class="!mr-2 inline"></mat-spinner>
+                                {{ orderPlacing ? 'Processing...' : 'Place Order' }}
+                            </button>
+
+                            <button mat-stroked-button class="w-full" (click)="cancelCheckout()"
+                                [disabled]="orderPlacing">
+                                Back to Cart
+                            </button>
+                        </ng-container>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>

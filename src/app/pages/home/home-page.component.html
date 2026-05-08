@@ -1,0 +1,240 @@
+<div class="home-page" [class.home-page--seller]="(authService.currentUser$ | async)?.role === 'SELLER'">
+    <aside *ngIf="authService.isSeller()" class="seller-dock">
+        <ng-container *ngIf="authService.currentUser$ | async as sellerUser">
+            <div class="seller-dock__brand">
+                <div class="seller-dock__mark">S</div>
+                <div>
+                    <p>Seller Portal</p>
+                    <h2>{{ sellerUser.firstName }} {{ sellerUser.lastName }}</h2>
+                </div>
+            </div>
+
+            <nav class="seller-dock__nav" aria-label="Seller navigation">
+                <a routerLink="/seller/products" class="seller-dock__link">
+                    <mat-icon fontSet="material-symbols-outlined">inventory_2</mat-icon>
+                    <span>My products</span>
+                </a>
+                <a routerLink="/seller/products/new" class="seller-dock__link seller-dock__link--primary">
+                    <mat-icon fontSet="material-symbols-outlined">add</mat-icon>
+                    <span>Add product</span>
+                </a>
+                <a routerLink="/seller/orders" class="seller-dock__link">
+                    <mat-icon fontSet="material-symbols-outlined">shopping_bag</mat-icon>
+                    <span>Orders</span>
+                </a>
+                <a routerLink="/" class="seller-dock__link">
+                    <mat-icon fontSet="material-symbols-outlined">storefront</mat-icon>
+                    <span>Store home</span>
+                </a>
+            </nav>
+
+            <div class="seller-dock__note">
+                <mat-icon fontSet="material-symbols-outlined">bolt</mat-icon>
+                <div>
+                    <strong>Quick access</strong>
+                    <p>Manage your catalog directly from the home page.</p>
+                </div>
+            </div>
+        </ng-container>
+    </aside>
+
+    <mat-toolbar class="topbar" color="primary">
+        <div class="topbar__inner">
+            <div class="topbar__brand-group">
+                <a class="brand" href="/">Shopflow</a>
+
+                <nav class="topbar__links" aria-label="Primary navigation">
+                    <a class="topbar__link topbar__link--active" href="#featured">New Arrivals</a>
+                    <a class="topbar__link" href="#categories">Categories</a>
+                    <a class="topbar__link" href="#trending">Deals</a>
+                </nav>
+            </div>
+
+            <div class="topbar__actions">
+                <mat-form-field class="search-field" appearance="outline">
+                    <mat-label>Search</mat-label>
+                    <input matInput type="text" placeholder="Search..." />
+                    <mat-icon matSuffix fontSet="material-symbols-outlined">search</mat-icon>
+                </mat-form-field>
+
+                <button mat-icon-button type="button" aria-label="Shopping cart" routerLink="/cart">
+                    <mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon>
+                </button>
+
+                <button *ngIf="authService.isSeller()" mat-flat-button color="primary" routerLink="/seller/products/new"
+                    class="create-product-btn">
+                    <mat-icon fontSet="material-symbols-outlined">add</mat-icon>
+                    Créer un produit
+                </button>
+
+                <ng-container *ngIf="authService.currentUser$ | async as user; else guestActions">
+                    <button mat-button class="logout-btn" (click)="logout()">
+                        <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+                        Logout
+                    </button>
+                </ng-container>
+                <ng-template #guestActions>
+                    <button mat-button color="accent" routerLink="/login" class="login-btn">
+                        <mat-icon fontSet="material-symbols-outlined">login</mat-icon>
+                        Login
+                    </button>
+                </ng-template>
+
+                <button mat-icon-button type="button" aria-label="Account" [matMenuTriggerFor]="accountMenu">
+                    <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+                </button>
+                <mat-menu #accountMenu="matMenu">
+                    <ng-container *ngIf="authService.currentUser$ | async as user; else loginTpl">
+                        <div class="px-4 py-2 border-b text-sm font-medium">
+                            {{ user.name }}
+                        </div>
+                        <button mat-menu-item routerLink="/orders">
+                            <mat-icon fontSet="material-symbols-outlined">shopping_bag</mat-icon>
+                            <span>My Orders</span>
+                        </button>
+                        <button mat-menu-item *ngIf="authService.isSeller()" routerLink="/seller/products">
+                            <mat-icon fontSet="material-symbols-outlined">storefront</mat-icon>
+                            <span>Seller Portal</span>
+                        </button>
+                        <button mat-menu-item *ngIf="authService.isAdmin()" routerLink="/admin/dashboard">
+                            <mat-icon fontSet="material-symbols-outlined">admin_panel_settings</mat-icon>
+                            <span>Admin Dashboard</span>
+                        </button>
+                        <button mat-menu-item (click)="logout()">
+                            <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+                            <span>Logout</span>
+                        </button>
+                    </ng-container>
+                    <ng-template #loginTpl>
+                        <button mat-menu-item routerLink="/login">
+                            <mat-icon fontSet="material-symbols-outlined">login</mat-icon>
+                            <span>Login</span>
+                        </button>
+                    </ng-template>
+                </mat-menu>
+            </div>
+        </div>
+    </mat-toolbar>
+
+    <main class="page-shell">
+        <section id="featured" class="hero-section">
+            <img class="hero-section__image" [src]="heroImageUrl" alt="Summer essentials hero" />
+            <div class="hero-section__overlay"></div>
+            <div class="hero-section__content">
+                <span class="eyebrow">New Collection</span>
+                <h1>Summer Essentials</h1>
+                <p>
+                    Refresh your wardrobe with our latest curated collection. Light fabrics, bold colors,
+                    and effortless style for the season ahead.
+                </p>
+                <button mat-flat-button color="primary" type="button" class="hero-section__cta">
+                    Shop the Collection
+                    <mat-icon fontSet="material-symbols-outlined">arrow_forward</mat-icon>
+                </button>
+            </div>
+        </section>
+
+        <section id="categories" class="section-block">
+            <div class="section-head">
+                <h2>Featured Categories</h2>
+                <a href="#trending" class="section-head__link">
+                    View All
+                    <mat-icon fontSet="material-symbols-outlined">chevron_right</mat-icon>
+                </a>
+            </div>
+
+            <div class="category-grid">
+                <a *ngFor="let banner of categoryBanners; let index = index" class="category-card"
+                    [class.category-card--featured]="banner.featured" href="#trending">
+                    <img class="category-card__image" [src]="banner.imageUrl" [alt]="banner.alt" />
+                    <div class="category-card__overlay"></div>
+                    <div class="category-card__content">
+                        <h3>{{ banner.title }}</h3>
+                        <p *ngIf="banner.description">{{ banner.description }}</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="trending" class="section-block">
+            <div class="section-head">
+                <h2>Trending Now</h2>
+                <div class="section-head__actions">
+                    <button mat-icon-button type="button" aria-label="Previous products">
+                        <mat-icon fontSet="material-symbols-outlined">chevron_left</mat-icon>
+                    </button>
+                    <button mat-icon-button type="button" aria-label="Next products">
+                        <mat-icon fontSet="material-symbols-outlined">chevron_right</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            <ng-container *ngIf="productsState$ | async as state">
+                <div *ngIf="state.loading" class="state-card">
+                    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+                </div>
+
+                <div *ngIf="state.error" class="state-card state-card--error">
+                    {{ state.error }}
+                </div>
+
+                <div *ngIf="!state.loading && !state.error" class="product-grid">
+                    <mat-card class="product-card" *ngFor="let product of state.products; trackBy: trackByProductId"
+                        [routerLink]="['/product', product.id]" style="cursor: pointer;">
+                        <div class="product-card__media">
+                            <img [src]="getProductImage(product)" [alt]="product.name" />
+                            <span *ngIf="getProductBadge(product) as badge" class="product-card__badge">{{ badge
+                                }}</span>
+
+                            <button mat-mini-fab color="primary" type="button" class="product-card__favorite"
+                                aria-label="Add to favorites">
+                                <mat-icon fontSet="material-symbols-outlined">favorite</mat-icon>
+                            </button>
+
+                            <div class="product-card__action">
+                                <button mat-flat-button color="primary" type="button" class="product-card__cart-button">
+                                    <mat-icon fontSet="material-symbols-outlined">add_shopping_cart</mat-icon>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card__body">
+                            <div>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ getPrimaryCategory(product) }}</p>
+                            </div>
+
+                            <div class="product-card__price-group">
+                                <span class="product-card__price">{{ getDisplayPrice(product) | currency:'USD' }}</span>
+                                <span *ngIf="getOriginalPrice(product) as originalPrice"
+                                    class="product-card__price product-card__price--original">
+                                    {{ originalPrice | currency:'USD' }}
+                                </span>
+                            </div>
+                        </div>
+                    </mat-card>
+                </div>
+
+                <div *ngIf="!state.loading && !state.error && state.products.length === 0" class="state-card">
+                    No products are available yet.
+                </div>
+            </ng-container>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">Shopflow</div>
+
+            <div class="footer__links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Shipping</a>
+            </div>
+
+            <div class="footer__copy">© 2024 Shopflow Inc. All rights reserved.</div>
+        </div>
+    </footer>
+</div>

@@ -1,0 +1,210 @@
+<div class="seller-shell">
+    <aside class="seller-sidebar">
+        <div class="brand-block">
+            <div class="brand-mark">S</div>
+            <div>
+                <h2>Shopflow</h2>
+                <p>Seller Portal</p>
+            </div>
+        </div>
+
+        <nav class="seller-nav">
+            <a routerLink="/" class="nav-link">
+                <span class="material-symbols-outlined">storefront</span>
+                <span>Back to store</span>
+            </a>
+            <a routerLink="/seller/products" class="nav-link">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>My products</span>
+            </a>
+            <a routerLink="/seller/orders" class="nav-link active">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span>Orders</span>
+            </a>
+            <button type="button" class="nav-link ghost" (click)="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-note">
+            <span class="material-symbols-outlined">bolt</span>
+            <div>
+                <strong>Fast actions</strong>
+                <p>Track incoming orders and update shipping status in one place.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="seller-main">
+        <header class="seller-header">
+            <div>
+                <p class="eyebrow">Seller workspace</p>
+                <h1>📦 Orders</h1>
+                <p class="subtitle">Monitor incoming orders, move them through each step, and keep customers informed.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-chip" type="button" aria-label="Notifications">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+
+                <div class="profile-pill" *ngIf="authService.currentUser$ | async as user">
+                    <img alt="Seller avatar"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtxA1nssKS6M0HVMe3CHKbtj2GwHpnGLW19rhyLU_rM-Sy310nwyRoQ4bcS89G03Unyw09OBKNuIhz6G3Kj8HVsiZaPR4a6eaxjmAce26rwBc5SSW-Zydb3Kf5z_h4Eu394Rbn5BUfcSr12byIaNUdCD86Es-vzDI8x-8fHZn2nkx3NNbPbNdsfXQabHD7GekApT_7dPbK22VK7ZHcdpPOLISmkom5gKDCeW-Fdyz61g8bfeQqK6CyRuFzUqlSyOvrb3Un2jLsuLs" />
+                    <div>
+                        <strong>{{ user.name }}</strong>
+                        <span>Seller</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="seller-content" *ngIf="(ordersState$ | async) as state">
+            <section class="stats-grid" *ngIf="!state.loading && !state.error">
+                <article class="stat-card accent-blue">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <div>
+                        <p>Total orders</p>
+                        <strong>{{ getOrdersCount(state.orders) }}</strong>
+                    </div>
+                </article>
+                <article class="stat-card accent-green">
+                    <span class="material-symbols-outlined">payments</span>
+                    <div>
+                        <p>Revenue</p>
+                        <strong>${{ getRevenue(state.orders).toFixed(2) }}</strong>
+                    </div>
+                </article>
+                <article class="stat-card accent-amber">
+                    <span class="material-symbols-outlined">hourglass_top</span>
+                    <div>
+                        <p>Pending</p>
+                        <strong>{{ getPendingCount(state.orders) }}</strong>
+                    </div>
+                </article>
+                <article class="stat-card accent-rose">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <div>
+                        <p>Shipped / done</p>
+                        <strong>{{ getShippedCount(state.orders) }}</strong>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined">search</span>
+                        <input (input)="onSearchInput($event)" placeholder="Search order number, customer, status..."
+                            type="text" />
+                    </div>
+
+                    <div class="toolbar-actions">
+                        <select (change)="updateFilterStatus($any($event.target).value)">
+                            <option value="all">All status</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="PAID">Paid</option>
+                            <option value="PROCESSING">Processing</option>
+                            <option value="SHIPPED">Shipped</option>
+                            <option value="DELIVERED">Delivered</option>
+                            <option value="CANCELLED">Cancelled</option>
+                            <option value="REFUNDED">Refunded</option>
+                        </select>
+
+                        <button class="primary-btn" type="button" (click)="refreshSubject.next()">
+                            <span class="material-symbols-outlined">refresh</span>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-card" *ngIf="!state.loading && !state.error">
+                    <div class="table-headline">
+                        <div>
+                            <h2>Orders feed</h2>
+                            <p>{{ getFilteredOrders(state.orders).length }} result(s) matching your filters</p>
+                        </div>
+                    </div>
+
+                    <div *ngIf="getFilteredOrders(state.orders).length > 0; else emptyState" class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th class="actions-col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let order of getFilteredOrders(state.orders); trackBy: trackByOrderId">
+                                    <td>
+                                        <div class="order-cell">
+                                            <strong>{{ order.orderNumber }}</strong>
+                                            <span>{{ getOrderPrimaryProduct(order) }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="order-cell">
+                                            <strong>{{ getCustomerName(order) }}</strong>
+                                            <span>{{ order.customer?.email || 'No email' }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="chip">{{ getOrderItemCount(order) }} item(s)</span>
+                                    </td>
+                                    <td>
+                                        <span class="muted">{{ order.createdAt | date:'mediumDate' }}</span>
+                                    </td>
+                                    <td>
+                                        <strong>${{ order.totalTTC.toFixed(2) }}</strong>
+                                    </td>
+                                    <td>
+                                        <span [class]="getStatusBadgeClass(order.status)">{{ order.status }}</span>
+                                    </td>
+                                    <td class="actions-col">
+                                        <mat-form-field appearance="outline" class="status-select">
+                                            <mat-select [value]="order.status"
+                                                (selectionChange)="updateStatus(order.id, $event.value)">
+                                                <mat-option value="PENDING">Pending</mat-option>
+                                                <mat-option value="PAID">Paid</mat-option>
+                                                <mat-option value="PROCESSING">Processing</mat-option>
+                                                <mat-option value="SHIPPED">Shipped</mat-option>
+                                                <mat-option value="DELIVERED">Delivered</mat-option>
+                                                <mat-option value="CANCELLED">Cancelled</mat-option>
+                                                <mat-option value="REFUNDED">Refunded</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <ng-template #emptyState>
+                        <div class="empty-state">
+                            <span class="material-symbols-outlined">assignment_late</span>
+                            <h3>No orders found</h3>
+                            <p>Try another filter, or wait for new orders to arrive.</p>
+                        </div>
+                    </ng-template>
+                </div>
+
+                <div *ngIf="state.loading" class="state-panel">
+                    <mat-spinner></mat-spinner>
+                </div>
+
+                <div *ngIf="state.error && !state.loading" class="state-panel error-panel">
+                    <span class="material-symbols-outlined">error</span>
+                    <p>{{ state.error }}</p>
+                    <button class="primary-btn" type="button" (click)="refreshSubject.next()">Retry</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>

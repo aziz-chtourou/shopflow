@@ -1,0 +1,216 @@
+<div class="min-h-screen bg-background">
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-outline-variant">
+            <div>
+                <h1 class="font-h2 text-h2 text-primary mb-1 tracking-tight">➕ Nouveau produit</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">✨ Ajoutez vite — cliquez,📸, et publiez!
+                </p>
+            </div>
+            <button (click)="cancel()"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-body-md font-medium hover:bg-surface-container transition-all duration-200">
+                <span class="material-symbols-outlined text-[18px]"></span>
+                ↩️ Retour
+            </button>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden">
+            <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="p-8 space-y-8">
+
+                <!-- Section 1: Informations Générales -->
+                <div class="space-y-5">
+                    <div class="flex items-center gap-2 pb-2 border-b border-surface-container-high">
+                        <span class="material-symbols-outlined text-secondary text-[22px]">info</span>
+                        <h2 class="font-h5 text-h5 text-on-surface m-0">Informations Générales</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-label text-label text-on-surface-variant mb-1.5">📝 Nom du produit
+                                <span class="text-error">*</span></label>
+                            <input type="text" formControlName="name" placeholder="Casque Bluetooth"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+                            <div *ngIf="productForm.get('name')?.touched && productForm.get('name')?.invalid"
+                                class="mt-1 text-error font-caption text-caption">⚠️ <span
+                                    *ngIf="productForm.get('name')?.hasError('required')">Nom requis</span><span
+                                    *ngIf="productForm.get('name')?.hasError('minlength')"> · minimum 3
+                                    caractères</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-label text-label text-on-surface-variant mb-1.5">🖊️ Description
+                                <span class="text-error">*</span></label>
+                            <textarea formControlName="description" rows="5"
+                                placeholder="Ex: Son riche, autonomie 24h, micro intégré"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all resize-none"></textarea>
+                            <div *ngIf="productForm.get('description')?.touched && productForm.get('description')?.invalid"
+                                class="mt-1 text-error font-caption text-caption">⚠️ <span
+                                    *ngIf="productForm.get('description')?.hasError('required')">Description
+                                    requise</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Prix & Stock + Catégories (2 colonnes) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Prix & Stock -->
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-2 pb-2 border-b border-surface-container-high">
+                            <span class="material-symbols-outlined text-secondary text-[22px]">payments</span>
+                            <h2 class="font-h5 text-h5 text-on-surface m-0">Prix &amp; Stock</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block font-label text-label text-on-surface-variant mb-1.5">💲 Prix ($)
+                                    <span class="text-error">*</span></label>
+                                <input type="number" formControlName="price" placeholder="0.00"
+                                    class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+                                <div *ngIf="productForm.get('price')?.touched && productForm.get('price')?.invalid"
+                                    class="mt-1 text-error font-caption text-caption">⚠️ <span
+                                        *ngIf="productForm.get('price')?.hasError('required')">Requis</span><span
+                                        *ngIf="productForm.get('price')?.hasError('min')"> · doit être positif</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-label text-label text-on-surface-variant mb-1.5">📦 Stock <span
+                                        class="text-error">*</span></label>
+                                <input type="number" formControlName="stock" placeholder="0"
+                                    class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+                                <div *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.invalid"
+                                    class="mt-1 text-error font-caption text-caption">
+                                    <span *ngIf="productForm.get('stock')?.hasError('required')">Requis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catégories -->
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-2 pb-2 border-b border-surface-container-high">
+                            <span class="material-symbols-outlined text-secondary text-[22px]">category</span>
+                            <h2 class="font-h5 text-h5 text-on-surface m-0">Catégories</h2>
+                        </div>
+                        <div>
+                            <label class="block font-label text-label text-on-surface-variant mb-1.5">🏷️ Catégories
+                                <span class="text-error">*</span></label>
+                            <div class="relative">
+                                <div (click)="toggleCategoriesDropdown()"
+                                    class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface cursor-pointer flex items-center justify-between transition-all hover:border-secondary">
+                                    <span class="text-on-surface-variant"
+                                        [class.text-on-surface]="selectedCategoriesNames.length > 0">
+                                        {{ selectedCategoriesNames.length > 0 ? selectedCategoriesNames.join(', ') :
+                                        'Choisir des catégories...' }}
+                                    </span>
+                                    <span class="material-symbols-outlined text-on-surface-variant transition-transform"
+                                        [class.rotate-180]="categoriesOpen">▽</span>
+                                </div>
+                                <div *ngIf="categoriesOpen"
+                                    class="absolute top-full left-0 right-0 mt-1 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto">
+                                    <div *ngFor="let cat of categories$ | async"
+                                        class="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container cursor-pointer transition-colors">
+                                        <input type="checkbox" [checked]="isCategorySelected(cat.id)"
+                                            (change)="toggleCategory(cat.id)"
+                                            class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary/20">
+                                        <label
+                                            class="font-body-md text-body-md text-on-surface cursor-pointer flex-1">{{
+                                            cat.name }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="productForm.get('categoryIds')?.touched && productForm.get('categoryIds')?.invalid"
+                                class="mt-1 text-error font-caption text-caption">
+                                <span>Au moins une catégorie est requise</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Images -->
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between pb-2 border-b border-surface-container-high">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary text-[22px]">image</span>
+                            <h2 class="font-h5 text-h5 text-on-surface m-0">Galerie Photos</h2>
+                        </div>
+                        <button type="button" (click)="addImage()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-secondary font-body-sm font-medium hover:bg-secondary-fixed transition-colors duration-200">
+                            <span class="material-symbols-outlined text-[18px]"></span>
+                            📷 Ajouter
+                        </button>
+                    </div>
+
+                    <div formArrayName="images" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div *ngFor="let img of images.controls; let i=index" [formGroupName]="i"
+                            class="bg-surface-container rounded-xl border border-outline-variant p-4 space-y-4 transition-all hover:border-secondary hover:shadow-sm">
+
+                            <div class="flex items-start gap-3">
+                                <div class="flex-1">
+                                    <label class="block font-label text-label text-on-surface-variant mb-1.5">URL de
+                                        l'image <span class="text-error">*</span></label>
+                                    <input type="url" formControlName="url" placeholder="https://exemple.com/image.jpg"
+                                        class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+                                    <div *ngIf="img.get('url')?.touched && img.get('url')?.invalid"
+                                        class="mt-1 text-error font-caption text-caption">
+                                        <span *ngIf="img.get('url')?.hasError('required')">URL requise</span>
+                                        <span *ngIf="img.get('url')?.hasError('pattern')">URL valide
+                                            (https://...)</span>
+                                    </div>
+                                </div>
+                                <button type="button" (click)="removeImage(i)" [disabled]="images.length <= 1"
+                                    class="mt-6 p-1.5 text-error/70 hover:text-error hover:bg-error-container/20 rounded-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" [checked]="img.get('primary')?.value" (change)="setPrimary(i)"
+                                        name="primaryImage"
+                                        class="w-4 h-4 text-secondary focus:ring-secondary/20 border-outline-variant">
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Image
+                                        principale</span>
+                                </label>
+
+                                <div *ngIf="img.get('url')?.value && img.get('url')?.valid"
+                                    class="w-14 h-14 rounded-lg bg-surface-container-low overflow-hidden border border-outline-variant">
+                                    <img [src]="img.get('url')?.value" class="w-full h-full object-cover"
+                                        onerror="this.src='https://placehold.co/100x100?text=Error'">
+                                </div>
+                                <div *ngIf="!img.get('url')?.value || !img.get('url')?.valid"
+                                    class="w-14 h-14 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                                    <span
+                                        class="material-symbols-outlined text-on-surface-variant/40 text-[24px]">image</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="images.invalid && images.touched" class="flex items-center gap-1.5 text-error">
+                        <span class="material-symbols-outlined text-[16px]">error</span>
+                        <span class="font-caption text-caption">⚠️ Ajoutez au moins 1 image</span>
+                    </div>
+                </div>
+
+                <!-- Actions Footer -->
+                <div class="flex items-center justify-end gap-4 pt-6 mt-4 border-t border-outline-variant">
+                    <button type="button" (click)="cancel()"
+                        class="px-6 py-2.5 rounded-lg border border-outline-variant text-on-surface-variant font-body-md font-medium hover:bg-surface-container transition-all duration-200">
+                        ✖️ Annuler
+                    </button>
+                    <button type="submit" [disabled]="productForm.invalid || loading()"
+                        class="px-8 py-2.5 rounded-full bg-secondary text-on-primary font-body-md font-semibold hover:bg-secondary/90 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md active:translate-y-px">
+                        <span *ngIf="!loading()">🚀 Soumettre</span>
+                        <div *ngIf="loading()" class="flex items-center gap-2">
+                            <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin">
+                            </div>
+                            <span>⏳ Traitement...</span>
+                        </div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
